@@ -67,13 +67,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   font-size: 100%;
-}
-
-@media (max-width: 768px), (orientation: portrait) {
-  html { scroll-snap-type: none; }
-  .section { scroll-snap-align: none; }
 }
 
 body {
@@ -248,7 +242,6 @@ body {
   justify-content: center;
   padding: var(--space-lg) var(--space-md);
   position: relative;
-  scroll-snap-align: start;
 }
 
 .section-inner {
@@ -835,8 +828,9 @@ body {
    5 CARA PRAKTIS — ICON CARDS
    ===================================================================== */
 .tips-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-md);
   margin-top: var(--space-lg);
 }
@@ -850,6 +844,7 @@ body {
   transition: all 0.3s var(--ease-out);
   cursor: pointer;
   border-top: 4px solid transparent;
+  flex: 0 1 300px;
 }
 .tip-card:hover {
   transform: translateY(-8px);
@@ -1410,7 +1405,7 @@ body {
     </p>
     <div class="reveal">
       <p class="closing-thanks">Terima Kasih</p>
-      <p class="closing-text" style="margin-bottom:var(--space-sm);">Apakah ada pertanyaan?</p>
+
       <!-- CONTENT: Contact info -->
       <p class="closing-contact" style="font-size:var(--fs-body);color:rgba(255,255,255,0.85);margin-bottom:var(--space-sm);">Program Studi Profesi Ners</p>
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
@@ -1653,22 +1648,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Touch swipe support
-let touchStartY = 0;
-let touchStartX = 0;
-document.addEventListener('touchstart', (e) => {
-  touchStartY = e.changedTouches[0].screenY;
-  touchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-
-document.addEventListener('touchend', (e) => {
-  const dy = touchStartY - e.changedTouches[0].screenY;
-  const dx = touchStartX - e.changedTouches[0].screenX;
-  if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 60) {
-    if (dy > 0) nextSection();
-    else prevSection();
-  }
-}, { passive: true });
+// Touch swipe removed — natural scroll only
 
 /* =====================================================================
    FULLSCREEN
